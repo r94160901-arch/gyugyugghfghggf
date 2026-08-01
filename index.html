@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Recipe Haven · Cook Delicious Meals Every Day</title>
+  <!-- Tailwind via CDN + custom base -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Font (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { background: #fcf9f6; transition: background 0.3s, color 0.2s; }
+    /* glassmorphism base */
+    .glass {
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 12px 32px -8px rgba(0,0,0,0.08);
+    }
+    .dark .glass {
+      background: rgba(20, 20, 20, 0.5);
+      border-color: rgba(255,255,255,0.08);
+    }
+    /* custom orange gradient */
+    .bg-orange-gradient { background: linear-gradient(145deg, #FF6B35, #e85a2a); }
+    .text-orange { color: #FF6B35; }
+    .border-orange { border-color: #FF6B35; }
+    .hover\:shadow-orange:hover { box-shadow: 0 8px 24px rgba(255, 107, 53, 0.25); }
+    /* card hover zoom */
+    .card-hover { transition: all 0.25s ease; }
+    .card-hover:hover { transform: scale(1.02) translateY(-4px); box-shadow: 0 20px 40px -12px rgba(0,0,0,0.12); }
+    /* dark mode overrides */
+    .dark { background: #1a1a1a; color: #f0f0f0; }
+    .dark .glass { background: rgba(30,30,30,0.6); border-color: rgba(255,255,255,0.06); }
+    .dark .bg-white { background: #242424; }
+    .dark .text-gray-700 { color: #d0d0d0; }
+    .dark .text-gray-600 { color: #b0b0b0; }
+    .dark .border-gray-200 { border-color: #333; }
+    /* floating button subtle pulse */
+    .pulse-slow { animation: pulse 2.8s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,107,53,0.3); } 70% { box-shadow: 0 0 0 12px rgba(255,107,53,0); } 100% { box-shadow: 0 0 0 0 rgba(255,107,53,0); } }
+    /* scroll reveal (simple) */
+    .fade-up { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="antialiased text-gray-800">
+
+  <!-- ===== DARK/LIGHT TOGGLE (floating) ===== -->
+  <button id="themeToggle" class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full glass text-2xl flex items-center justify-center shadow-lg hover:shadow-orange transition-all duration-300">
+    <i class="fas fa-moon" id="themeIcon"></i>
+  </button>
+
+  <!-- ===== HEADER / NAV ===== -->
+  <header class="sticky top-0 z-40 glass border-b border-white/20 dark:border-gray-700/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+      <!-- Logo + brand -->
+      <div class="flex items-center gap-2">
+        <span class="text-3xl font-bold text-orange drop-shadow-sm">Recipe<span class="text-gray-800 dark:text-white">Haven</span></span>
+        <i class="fas fa-utensils text-orange text-xl ml-1"></i>
+      </div>
+      <!-- nav links (desktop) -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="#" class="text-orange border-b-2 border-orange pb-1">Home</a>
+        <a href="#" class="hover:text-orange transition">Recipes</a>
+        <a href="#" class="hover:text-orange transition">Categories</a>
+        <a href="#" class="hover:text-orange transition">Community</a>
+        <a href="#" class="hover:text-orange transition">Blog</a>
+      </nav>
+      <!-- auth & actions -->
+      <div class="flex items-center gap-3">
+        <button class="hidden sm:inline-flex items-center gap-1 bg-orange text-white px-4 py-2 rounded-full text-sm font-semibold shadow-md hover:bg-orange-600 transition"><i class="fas fa-plus-circle"></i> Upload</button>
+        <button class="text-gray-700 dark:text-white text-xl"><i class="far fa-user-circle"></i></button>
+        <button class="text-gray-700 dark:text-white text-xl"><i class="far fa-heart"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO SECTION ===== -->
+    <section class="relative w-full min-h-[90vh] flex items-center justify-center overflow-hidden bg-[url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1400&q=80')] bg-cover bg-center bg-no-repeat">
+      <!-- overlay gradient -->
+      <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-black/70"></div>
+      <!-- glass hero card -->
+      <div class="relative z-10 max-w-4xl w-full mx-4 p-8 sm:p-12 rounded-3xl glass text-center text-white backdrop-blur-lg bg-white/10 border-white/20">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight drop-shadow-xl">Cook Delicious <br><span class="text-orange">Meals Every Day</span></h1>
+        <p class="text-lg sm:text-xl mt-4 text-gray-100 max-w-2xl mx-auto">Discover thousands of recipes from around the world.</p>
+        <!-- search bar -->
+        <div class="mt-8 flex flex-col sm:flex-row gap-3 max-w-2xl mx-auto">
+          <div class="relative flex-1">
+            <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            <input type="text" placeholder="Search recipes, ingredients..." class="w-full pl-12 pr-4 py-4 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 text-white placeholder-gray-200 focus:outline-none focus:ring-2 focus:ring-orange">
+          </div>
+          <button class="bg-orange hover:bg-orange-600 transition px-8 py-4 rounded-full font-bold text-white shadow-lg pulse-slow">Explore Recipes</button>
+        </div>
+        <!-- category chips -->
+        <div class="flex flex-wrap justify-center gap-2 mt-6">
+          <span class="px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-sm border border-white/20 text-sm font-medium">Breakfast</span>
+          <span class="px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-sm border border-white/20 text-sm font-medium">Lunch</span>
+          <span class="px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-sm border border-white/20 text-sm font-medium">Dinner</span>
+          <span class="px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-sm border border-white/20 text-sm font-medium">Desserts</span>
+          <span class="px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-sm border border-white/20 text-sm font-medium">Vegan</span>
+          <span class="px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-sm border border-white/20 text-sm font-medium">Italian</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURED RECIPES ===== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="flex items-center justify-between mb-10">
+        <h2 class="text-3xl font-bold flex items-center gap-3"><span class="text-orange">★</span> Featured Recipes</h2>
+        <a href="#" class="text-orange font-medium hover:underline">View all <i class="fas fa-arrow-right ml-1"></i></a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- card 1 -->
+        <div class="rounded-2xl overflow-hidden glass card-hover bg-white dark:bg-gray-800/70">
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=80" alt="Recipe" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h3 class="font-bold text-lg">Garlic Butter Salmon</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">⏱ 25 min · ⭐ 4.9</p>
+            <div class="flex items-center gap-1 mt-2 text-orange"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+          </div>
+        </div>
+        <!-- card 2 -->
+        <div class="rounded-2xl overflow-hidden glass card-hover bg-white dark:bg-gray-800/70">
+          <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&q=80" alt="Recipe" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h3 class="font-bold text-lg">Classic Margherita</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">⏱ 40 min · ⭐ 4.8</p>
+            <div class="flex items-center gap-1 mt-2 text-orange"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          </div>
+        </div>
+        <!-- card 3 -->
+        <div class="rounded-2xl overflow-hidden glass card-hover bg-white dark:bg-gray-800/70">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80" alt="Recipe" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h3 class="font-bold text-lg">Vegan Buddha Bowl</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">⏱ 20 min · ⭐ 4.7</p>
+            <div class="flex items-center gap-1 mt-2 text-orange"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          </div>
+        </div>
+        <!-- card 4 -->
+        <div class="rounded-2xl overflow-hidden glass card-hover bg-white dark:bg-gray-800/70">
+          <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&q=80" alt="Recipe" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <h3 class="font-bold text-lg">Creamy Mushroom Risotto</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">⏱ 35 min · ⭐ 4.6</p>
+            <div class="flex items-center gap-1 mt-2 text-orange"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TRENDING & LATEST (two columns) ===== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 grid grid-cols-1 lg:grid-cols-2 gap-10">
+      <!-- trending -->
+      <div>
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-bold flex items-center gap-2"><i class="fas fa-fire text-orange"></i> Trending</h2>
+          <a href="#" class="text-orange text-sm">See all</a>
+        </div>
+        <div class="space-y-4">
+          <div class="flex items-center gap-4 glass p-3 rounded-xl card-hover bg-white/60 dark:bg-gray-800/40">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f5d6?w=120&q=80" class="w-20 h-20 rounded-xl object-cover" alt="trend">
+            <div><h4 class="font-semibold">Spicy Ramen</h4><p class="text-sm text-gray-500 dark:text-gray-400">⭐ 4.9 · 1.2k reviews</p></div>
+          </div>
+          <div class="flex items-center gap-4 glass p-3 rounded-xl card-hover bg-white/60 dark:bg-gray-800/40">
+            <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=120&q=80" class="w-20 h-20 rounded-xl object-cover" alt="trend">
+            <div><h4 class="font-semibold">Mediterranean Salad</h4><p class="text-sm text-gray-500 dark:text-gray-400">⭐ 4.7 · 890 reviews</p></div>
+          </div>
+          <div class="flex items-center gap-4 glass p-3 rounded-xl card-hover bg-white/60 dark:bg-gray-800/40">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=120&q=80" class="w-20 h-20 rounded-xl object-cover" alt="trend">
+            <div><h4 class="font-semibold">Chicken Tikka</h4><p class="text-sm text-gray-500 dark:text-gray-400">⭐ 4.8 · 2.3k reviews</p></div>
+          </div>
+        </div>
+      </div>
+      <!-- latest recipes -->
+      <div>
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-bold flex items-center gap-2"><i class="fas fa-clock text-orange"></i> Latest</h2>
+          <a href="#" class="text-orange text-sm">See all</a>
+        </div>
+        <div class="space-y-4">
+          <div class="flex items-center gap-4 glass p-3 rounded-xl card-hover bg-white/60 dark:bg-gray-800/40">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=120&q=80" class="w-20 h-20 rounded-xl object-cover" alt="latest">
+            <div><h4 class="font-semibold">Quinoa Bowl</h4><p class="text-sm text-gray-500 dark:text-gray-400">⏱ 15 min · new</p></div>
+          </div>
+          <div class="flex items-center gap-4 glass p-3 rounded-xl card-hover bg-white/60 dark:bg-gray-800/40">
+            <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=120&q=80" class="w-20 h-20 rounded-xl object-cover" alt="latest">
+            <div><h4 class="font-semibold">Pasta Primavera</h4><p class="text-sm text-gray-500 dark:text-gray-400">⏱ 30 min · new</p></div>
+          </div>
+          <div class="flex items-center gap-4 glass p-3 rounded-xl card-hover bg-white/60 dark:bg-gray-800/40">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=120&q=80" class="w-20 h-20 rounded-xl object-cover" alt="latest">
+            <div><h4 class="font-semibold">Lemon Herb Chicken</h4><p class="text-sm text-gray-500 dark:text-gray-400">⏱ 45 min · new</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RECIPE OF THE DAY (glass card) ===== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="glass rounded-3xl p-6 sm:p-10 bg-gradient-to-r from-orange/10 via-white/30 to-white/10 dark:from-orange/5 dark:via-gray-800/30">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div>
+            <span class="text-orange font-semibold text-sm uppercase tracking-wider"><i class="fas fa-crown"></i> Recipe of the Day</span>
+            <h2 class="text-3xl font-bold mt-2">Wild Mushroom & Truffle Pizza</h2>
+            <p class="text-gray-600 dark:text-gray-300 mt-3">A rich, earthy pizza with truffle oil, wild mushrooms, and fresh mozzarella. Ready in 35 minutes.</p>
+            <div class="flex flex-wrap gap-4 mt-4 text-sm">
+              <span><i class="fas fa-clock text-orange"></i> 35 min</span>
+              <span><i class="fas fa-fire text-orange"></i> 480 cal</span>
+              <span><i class="fas fa-utensils text-orange"></i> 4 servings</span>
+            </div>
+            <button class="mt-6 bg-orange text-white px-6 py-3 rounded-full font-semibold shadow-md hover:bg-orange-600 transition">View Recipe</button>
+          </div>
+          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80" class="rounded-2xl shadow-xl object-cover w-full h-56 md:h-64" alt="recipe of day">
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COOKING TIPS (mini blog) ===== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <h2 class="text-2xl font-bold mb-6 flex items-center gap-2"><i class="fas fa-lightbulb text-orange"></i> Cooking Tips</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="glass p-5 rounded-2xl card-hover"><i class="fas fa-kitchen-set text-orange text-2xl"></i><h4 class="font-bold mt-2">Mise en place</h4><p class="text-sm text-gray-500 dark:text-gray-400">Prep ingredients before cooking for efficiency.</p></div>
+        <div class="glass p-5 rounded-2xl card-hover"><i class="fas fa-temperature-high text-orange text-2xl"></i><h4 class="font-bold mt-2">Pan temperature</h4><p class="text-sm text-gray-500 dark:text-gray-400">Heat pan before adding oil for perfect sear.</p></div>
+        <div class="glass p-5 rounded-2xl card-hover"><i class="fas fa-egg text-orange text-2xl"></i><h4 class="font-bold mt-2">Room temperature</h4><p class="text-sm text-gray-500 dark:text-gray-400">Bring eggs & dairy to room temp for baking.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-gray-900 text-white border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div><h5 class="font-bold text-orange text-lg">RecipeHaven</h5><p class="text-sm text-gray-400 mt-2">Cook, share & discover.</p></div>
+      <div><h6 class="font-semibold">Recipes</h6><ul class="text-sm text-gray-400 space-y-1 mt-2"><li>Breakfast</li><li>Lunch</li><li>Dinner</li><li>Desserts</li></ul></div>
+      <div><h6 class="font-semibold">Company</h6><ul class="text-sm text-gray-400 space-y-1 mt-2"><li>About</li><li>Blog</li><li>Contact</li><li>Careers</li></ul></div>
+      <div><h6 class="font-semibold">Connect</h6><div class="flex gap-3 mt-2 text-xl"><i class="fab fa-instagram"></i><i class="fab fa-twitter"></i><i class="fab fa-youtube"></i><i class="fab fa-pinterest"></i></div></div>
+    </div>
+    <div class="border-t border-gray-800 text-center text-sm text-gray-500 py-6">© 2026 Recipe Haven. All rights reserved.</div>
+  </footer>
+
+  <!-- JavaScript : dark mode + scroll animation -->
+  <script>
+    (function() {
+      // dark mode toggle
+      const toggle = document.getElementById('themeToggle');
+      const icon = document.getElementById('themeIcon');
+      const html = document.documentElement;
+      // check stored
+      if (localStorage.getItem('theme') === 'dark') {
+        html.classList.add('dark');
+        icon.classList.remove('fa-moon');
+        icon.classList.add('fa-sun');
+      }
+      toggle.addEventListener('click', () => {
+        html.classList.toggle('dark');
+        if (html.classList.contains('dark')) {
+          icon.classList.remove('fa-moon');
+          icon.classList.add('fa-sun');
+          localStorage.setItem('theme', 'dark');
+        } else {
+          icon.classList.remove('fa-sun');
+          icon.classList.add('fa-moon');
+          localStorage.setItem('theme', 'light');
+        }
+      });
+
+      // simple scroll fade-up (using Intersection Observer)
+      const fadeElements = document.querySelectorAll('.fade-up');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        }, { threshold: 0.1 });
+        fadeElements.forEach(el => observer.observe(el));
+      } else {
+        // fallback
+        fadeElements.forEach(el => el.classList.add('visible'));
+      }
+
+      // add fade-up class to some cards (manual, we already have classes)
+      document.querySelectorAll('.card-hover').forEach((el, idx) => {
+        if (idx % 2 === 0) el.classList.add('fade-up');
+      });
+      // manual trigger for visible after load
+      setTimeout(() => {
+        document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
+      }, 200);
+    })();
+  </script>
+</body>
+</html>
